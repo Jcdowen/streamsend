@@ -1,0 +1,15 @@
+LIBRARY kernel32.dll
+EXPORTS
+CreateThread
+CreateEventW
+SetEvent
+WaitForSingleObject
+CloseHandle
+Sleep
+GetProcessHeap
+HeapAlloc
+HeapFree
+SetThreadPriority
+GetCurrentThread
+OutputDebugStringW
+GetTickCount64

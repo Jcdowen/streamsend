@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows-vst3:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang and lld
+        run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - name: Build
+        run: ./build.sh
+      - name: Package
+        run: |
+          cp README.md build/
+          cd build && zip -r StreamSend-win64.zip StreamSend.vst3 README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreamSend-win64
+          path: build/StreamSend-win64.zip
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/StreamSend-win64.zip
